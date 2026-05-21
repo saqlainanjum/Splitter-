@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPLITTER — Tip Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="site-header" role="banner">
+    <div class="header-rule"></div>
+    <div class="header-inner">
+      <span class="logo">SPLITTER</span>
+      <span class="tagline">bill &amp; tip calculator</span>
+      <span class="version">v1.0</span>
+    </div>
+    <div class="header-rule"></div>
+  </header>
+
+  <main class="app-grid" role="main">
+
+    <!-- ── INPUT PANEL ── -->
+    <section class="panel panel--input" aria-label="Input fields">
+      <div class="panel-label"><span>01</span> YOUR BILL</div>
+
+      <!-- Bill Amount -->
+      <div class="field-group" id="bill-group">
+        <label class="field-label" for="bill-input">
+          AMOUNT
+          <span class="currency-tag">Rs</span>
+        </label>
+        <div class="input-wrapper" id="bill-wrapper">
+          <span class="input-prefix" aria-hidden="true">Rs</span>
+          <input
+            id="bill-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="0.00"
+            aria-label="Bill amount in Pakistani Rupees"
+            aria-describedby="bill-error"
+          />
+        </div>
+        <span class="field-error" id="bill-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="panel-label"><span>02</span> TIP %</div>
+
+      <!-- Tip Presets -->
+      <div class="field-group" id="tip-group">
+        <label class="field-label" id="tip-label">SELECT OR TYPE</label>
+        <div class="preset-row" role="group" aria-labelledby="tip-label">
+          <button class="preset-btn" data-tip="10" aria-pressed="false" aria-label="10% tip">10%</button>
+          <button class="preset-btn" data-tip="15" aria-pressed="false" aria-label="15% tip">15%</button>
+          <button class="preset-btn" data-tip="20" aria-pressed="false" aria-label="20% tip">20%</button>
+          <button class="preset-btn" data-tip="25" aria-pressed="false" aria-label="25% tip">25%</button>
+        </div>
+        <div class="input-wrapper custom-tip-wrapper" id="tip-wrapper">
+          <input
+            id="tip-input"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="Custom %"
+            aria-label="Custom tip percentage"
+            aria-describedby="tip-error"
+          />
+          <span class="input-suffix" aria-hidden="true">%</span>
+        </div>
+        <span class="field-error" id="tip-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="divider"></div>
+      <div class="panel-label"><span>03</span> SPLIT</div>
+
+      <!-- People -->
+      <div class="field-group" id="people-group">
+        <label class="field-label" for="people-input">NUMBER OF PEOPLE</label>
+        <div class="people-controls">
+          <button class="stepper-btn" id="dec-btn" aria-label="Decrease number of people">−</button>
+          <div class="input-wrapper people-wrapper" id="people-wrapper">
+            <input
+              id="people-input"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              value="1"
+              aria-label="Number of people splitting the bill"
+              aria-describedby="people-error"
+            />
+          </div>
+          <button class="stepper-btn" id="inc-btn" aria-label="Increase number of people">+</button>
+        </div>
+        <span class="field-error" id="people-error" role="alert" aria-live="polite"></span>
+      </div>
+
+      <button class="reset-btn" id="reset-btn" aria-label="Reset all fields to default">
+        ↺ RESET
+      </button>
+    </section>
+
+    <!-- ── OUTPUT PANEL (receipt) ── -->
+    <section class="panel panel--output" aria-label="Calculation results" aria-live="polite">
+      <div class="receipt-header">
+        <div class="receipt-store">THE SPLIT</div>
+        <div class="receipt-date" id="receipt-date"></div>
+      </div>
+
+      <div class="receipt-rule receipt-rule--thick"></div>
+
+      <div class="receipt-row">
+        <span class="receipt-label">BILL SUBTOTAL</span>
+        <span class="receipt-value" id="out-subtotal">Rs 0.00</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">TIP (<span id="out-tip-pct">0</span>%)</span>
+        <span class="receipt-value" id="out-tip-amount">Rs 0.00</span>
+      </div>
+
+      <div class="receipt-rule"></div>
+
+      <div class="receipt-row receipt-row--total">
+        <span class="receipt-label">GRAND TOTAL</span>
+        <span class="receipt-value" id="out-total">Rs 0.00</span>
+      </div>
+
+      <div class="receipt-rule receipt-rule--dashed"></div>
+
+      <div class="receipt-people-badge" aria-label="Number of people">
+        <span id="out-people-count">1</span>
+        <span class="badge-label">PERSON</span>
+      </div>
+
+      <div class="per-person-block">
+        <div class="per-person-label">EACH PERSON PAYS</div>
+        <div class="per-person-amount" id="out-per-person" aria-label="Amount per person">
+          <span class="per-person-currency">Rs</span>
+          <span class="per-person-number">0.00</span>
+        </div>
+        <div class="rounding-note" id="rounding-note" aria-live="polite"></div>
+      </div>
+
+      <div class="receipt-rule receipt-rule--dashed"></div>
+
+      <div class="receipt-row receipt-row--dim">
+        <span class="receipt-label">TOTAL TIP / PERSON</span>
+        <span class="receipt-value" id="out-tip-per-person">Rs 0.00</span>
+      </div>
+
+      <div class="receipt-rule receipt-rule--thick"></div>
+
+      <div class="receipt-footer">
+        <span>* ROUNDED UP PER PERSON</span>
+        <span>THANK YOU *</span>
+      </div>
+
+      <!-- Breakdown detail -->
+      <div class="breakdown-toggle-wrapper">
+        <button class="breakdown-toggle" id="breakdown-toggle" aria-expanded="false" aria-controls="breakdown-detail">
+          SHOW BREAKDOWN ▾
+        </button>
+      </div>
+      <div class="breakdown-detail" id="breakdown-detail" hidden>
+        <div class="breakdown-row">
+          <span>Bill per person</span>
+          <span id="out-bill-per">Rs 0.00</span>
+        </div>
+        <div class="breakdown-row">
+          <span>Tip per person</span>
+          <span id="out-tip-per">Rs 0.00</span>
+        </div>
+        <div class="breakdown-row" id="remainder-row" hidden>
+          <span>Rounding remainder</span>
+          <span id="out-remainder">Rs 0.00</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <span>ALL AMOUNTS IN PKR (Rs) · ROUNDING POLICY: CEILING PER PERSON</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
