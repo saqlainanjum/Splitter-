@@ -59,7 +59,7 @@ The design uses a custom colour scheme (dark ink on aged paper, red accent) and 
 
 **Where AI was used:**
 
-1. **Claude (this conversation):** Asked to generate the full project — HTML, CSS, JS, README, and ANSWERS.md — given the assessment brief.
+1. **Claude (this conversation):** Asked to fix the full project — HTML, CSS, JS, README, and ANSWERS.md — given the assessment brief.
 
 **What I changed and why:**
 
